@@ -16,6 +16,9 @@ const { Pool } = require('pg');
 const spotifyApi = require('./modules/spotifyApi');
 const { authenticateSpotifyUser, refreshSpotifyToken } = require('./services/userService');
 
+// Trust proxy for express-rate-limit to work correctly behind nginx
+app.set('trust proxy', 1);
+
 const limiter = RateLimit({
     windowMs: 1 * 60 * 1000, // 1 minute
     max: 250,

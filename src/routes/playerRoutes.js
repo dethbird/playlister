@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const spotifyApi = require('../modules/spotifyApi');
+const axios = require('axios');
 
 
 router.get('/currently-playing', (req, res) => {
@@ -135,8 +136,8 @@ router.get('/lastfm/artist', async (req, res) => {
     
     try {
         const url = `http://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artist)}&api_key=${apiKey}&format=json`;
-        const response = await fetch(url);
-        const data = await response.json();
+        const response = await axios.get(url);
+        const data = response.data;
         
         if (data.error) {
             return res.status(404).json({ message: data.message || 'Artist not found' });
@@ -163,8 +164,8 @@ router.get('/lastfm/album', async (req, res) => {
     
     try {
         const url = `http://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}&api_key=${apiKey}&format=json`;
-        const response = await fetch(url);
-        const data = await response.json();
+        const response = await axios.get(url);
+        const data = response.data;
         
         if (data.error) {
             return res.status(404).json({ message: data.message || 'Album not found' });
