@@ -26,15 +26,13 @@ if (typeof window !== 'undefined' && detectedEnv === 'development') {
 export const apiRequest = async (path, options) => {
     try {
         const response = await fetch(apiBaseUrl + path, options);
-        if (!response.ok && path !== '/me') {
+        if (response.status === 401 && path !== '/me') {
             if (typeof window !== 'undefined') {
                 window.location.assign(apiBaseUrl + '/logout?error=apiRequestFailed');
             }
         }
         return response;
     } catch (err) {
-        if (typeof window !== 'undefined') {
-            window.location.assign(apiBaseUrl + '/logout?error=sessionTimeout');
-        }
+        throw err;
     }
 };

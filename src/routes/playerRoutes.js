@@ -135,7 +135,7 @@ router.get('/lastfm/artist', async (req, res) => {
     }
     
     try {
-        const url = `http://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artist)}&api_key=${apiKey}&format=json`;
+        const url = `https://ws.audioscrobbler.com/2.0/?method=artist.getinfo&artist=${encodeURIComponent(artist)}&api_key=${apiKey}&format=json`;
         const response = await axios.get(url);
         const data = response.data;
         
@@ -163,7 +163,7 @@ router.get('/lastfm/album', async (req, res) => {
     }
     
     try {
-        const url = `http://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}&api_key=${apiKey}&format=json`;
+        const url = `https://ws.audioscrobbler.com/2.0/?method=album.getinfo&artist=${encodeURIComponent(artist)}&album=${encodeURIComponent(album)}&api_key=${apiKey}&format=json`;
         const response = await axios.get(url);
         const data = response.data;
         

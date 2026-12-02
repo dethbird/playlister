@@ -1,6 +1,14 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { apiRequest } from '../../app/apiConfig';
 
+const readSuccessfulJson = async (response) => {
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(error?.message || `Request failed with status ${response.status}`);
+  }
+  return response.json();
+};
+
 export const initialState = {
   currentTrack: {},
   isPlaying: false,
@@ -138,8 +146,7 @@ export const getArtistInfo = createAsyncThunk(
   'player/getArtistInfo',
   async (artistId) => {
     const response = await apiRequest('/player/artist/' + artistId);
-    const data = await response.json();
-    return data;
+    return readSuccessfulJson(response);
   }
 );
 
@@ -147,8 +154,7 @@ export const getAlbumInfo = createAsyncThunk(
   'player/getAlbumInfo',
   async (albumId) => {
     const response = await apiRequest('/player/album/' + albumId);
-    const data = await response.json();
-    return data;
+    return readSuccessfulJson(response);
   }
 );
 
@@ -156,8 +162,7 @@ export const getLastfmArtistInfo = createAsyncThunk(
   'player/getLastfmArtistInfo',
   async (artistName) => {
     const response = await apiRequest('/player/lastfm/artist?artist=' + encodeURIComponent(artistName));
-    const data = await response.json();
-    return data;
+    return readSuccessfulJson(response);
   }
 );
 
@@ -165,8 +170,7 @@ export const getLastfmAlbumInfo = createAsyncThunk(
   'player/getLastfmAlbumInfo',
   async ({ artistName, albumName }) => {
     const response = await apiRequest('/player/lastfm/album?artist=' + encodeURIComponent(artistName) + '&album=' + encodeURIComponent(albumName));
-    const data = await response.json();
-    return data;
+    return readSuccessfulJson(response);
   }
 );
 
